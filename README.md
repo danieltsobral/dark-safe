@@ -196,7 +196,7 @@ sequenceDiagram
     API->>DB: Persiste Charge (status: PENDING) + AuditLog
     API-->>OP: 201 Created (QR Code Pix Copia e Cola)
 
-    Note over GW,API: Pagador realiza Pix no banco; Gateway dispara Webhook
+    Note over GW,API: Pagador realiza Pix no banco — Gateway dispara Webhook
 
     GW->>API: POST /api/webhooks/{provider} (payload + signature)
     API->>API: Verifica Assinatura + Schema Zod + Idempotência
